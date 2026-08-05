@@ -1,5 +1,6 @@
 import { google } from 'googleapis';
 import { env } from './env';
+import type { BookingFormData, HelperFormData } from './schemas';
 
 async function getSheetsClient() {
   if (!env.googleSheetId || !env.googleClientEmail || !env.googlePrivateKey) {
@@ -15,7 +16,7 @@ async function getSheetsClient() {
   return google.sheets({ version: 'v4', auth });
 }
 
-export async function appendSheetRow(range: string, values: string[]) {
+export async function appendSheetRow(range: string, values: Array<string | number | boolean>) {
   const sheets = await getSheetsClient();
   if (!sheets || !env.googleSheetId) {
     return { skipped: true };
@@ -29,4 +30,48 @@ export async function appendSheetRow(range: string, values: string[]) {
   });
 
   return { skipped: false };
+}
+
+function createSubmissionId(prefix: 'BK' | 'HP') {
+  return `${prefix}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+}
+
+export async function appendBookingRow(payload: BookingFormData) {
+  return appendSheetRow('Bookings!A:Q', [
+    new Date().toISOString(),
+    createSubmissionId('BK'),
+    'New',
+    payload.fullName,
+    payload.email,
+    payload.phone,
+    payload.address,
+    payload.city,
+    payload.province,
+    payload.preferredDate,
+    payload.preferredTime,
+    payload.numberOfBins,
+    payload.binTypes.join(', '),
+    payload.notes,
+    payload.termsAccepted,
+    'Website',
+    '',
+  ]);
+}
+
+export async function appendHelperRow(payload: HelperFormData) {
+  return appendSheetRow('Helpers!A:M', [
+    new Date().toISOString(),
+    createSubmissionId('HP'),
+    'New',
+    payload.fullName,
+    payload.email,
+    payload.phone,
+    payload.city,
+    payload.province,
+    payload.availability.join(', '),
+    payload.transportationMethod,
+    payload.experience,
+    payload.backgroundCheckAccepted,
+    'Website',
+  ]);
 }
