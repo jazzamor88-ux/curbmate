@@ -1,17 +1,15 @@
-import { appendSheetRow } from './googleSheets';
+import { appendBookingRow, appendHelperRow } from './googleSheets';
 import { sendNotification } from './mail';
-import type { BookingPayload, HelperPayload } from './schemas';
+import type { BookingFormData, HelperFormData } from './schemas';
 
-export async function handleBooking(payload: BookingPayload) {
-  const values = [new Date().toISOString(), payload.name, payload.email, payload.phone, payload.city, payload.service, payload.preferredDate, payload.details];
-  const sheet = await appendSheetRow('Bookings!A:H', values);
-  const mail = await sendNotification('New CurbMate Canada booking', values);
+export async function handleBooking(payload: BookingFormData) {
+  const sheet = await appendBookingRow(payload);
+  const mail = await sendNotification('New CurbMate Canada booking', [payload.fullName, payload.email, payload.phone, payload.city, payload.serviceNeeded]);
   return { sheet, mail };
 }
 
-export async function handleHelper(payload: HelperPayload) {
-  const values = [new Date().toISOString(), payload.name, payload.email, payload.phone, payload.city, payload.availability, payload.experience];
-  const sheet = await appendSheetRow('Helpers!A:G', values);
-  const mail = await sendNotification('New CurbMate Canada helper application', values);
+export async function handleHelper(payload: HelperFormData) {
+  const sheet = await appendHelperRow(payload);
+  const mail = await sendNotification('New CurbMate Canada helper application', [payload.fullName, payload.email, payload.phone, payload.city, payload.availability.join(', ')]);
   return { sheet, mail };
 }
