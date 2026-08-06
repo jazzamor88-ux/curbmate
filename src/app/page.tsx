@@ -2,6 +2,8 @@ import { LeadForm } from '@/components/LeadForm';
 import { en } from '@/locales/en';
 import { fr } from '@/locales/fr';
 import { formOptions } from '@/lib/schemas';
+import Image from 'next/image';
+import { PricingSection } from '@/components/PricingSection';
 
 const asOptions = (values: readonly string[]) => values.map((value) => ({ value, label: value }));
 
@@ -13,6 +15,10 @@ const bookingFields = [
   { name: 'city', label: 'City / Ville', required: true, autocomplete: 'address-level2' },
   { name: 'province', label: 'Province / Province', type: 'select' as const, required: true, autocomplete: 'address-level1', options: asOptions(formOptions.provinces) },
   { name: 'serviceNeeded', label: 'Service needed / Service demandé', type: 'select' as const, required: true, options: asOptions(formOptions.bookingServices) },
+  { name: 'servicePlan', label: 'Service plan / Type de forfait', type: 'radioCards' as const, required: true, options: [
+    { value: 'per_bin', label: 'Pay per bin — CAD $4.99 per bin' },
+    { value: 'monthly', label: 'Monthly plan — CAD $45 per month' },
+  ] },
   { name: 'preferredDate', label: 'Preferred date / Date souhaitée', type: 'date' as const, required: true },
   { name: 'preferredTime', label: 'Preferred time / Heure souhaitée', type: 'select' as const, required: true, options: asOptions(formOptions.preferredTimes) },
   { name: 'numberOfBins', label: 'Number of bins / Nombre de bacs', type: 'number' as const, min: 1, max: 10, required: true },
@@ -51,16 +57,21 @@ const helperFields = [
 ];
 
 export default function Home() {
-  const year = new Date().getFullYear();
-
   return (
     <main>
+      <header className="site-header">
+        <a href="#top" aria-label="CurbMate Canada home"><Image className="header-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={300} height={100} priority /></a>
+        <a className="button-link compact" href="#booking-form">Book a service / Réserver un service</a>
+      </header>
       <section className="hero">
+        <Image className="hero-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={300} height={100} priority />
         <p className="eyebrow">{en.brand}</p>
         <h1>{en.heroTitle}</h1>
         <p>{en.heroSubtitle}</p>
         <p lang="fr">{fr.heroSubtitle}</p>
       </section>
+
+      <PricingSection />
 
       <section className="info-grid" aria-labelledby="how-it-works">
         <article className="card">
@@ -89,11 +100,12 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <strong>CurbMate Canada</strong>
-        <a href="mailto:contact@curbmatecanada.ca">contact@curbmatecanada.ca</a>
+        <Image className="footer-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={180} height={60} />
+        <div className="footer-details"><strong>CurbMate Canada</strong>
+        <a href="mailto:curbmatecanada@gmail.com">curbmatecanada@gmail.com</a></div>
         <span>Privacy Policy</span>
         <span>Terms of Service</span>
-        <span>© {year} CurbMate Canada</span>
+        <span>© 2026 CurbMate Canada</span>
       </footer>
     </main>
   );
