@@ -37,7 +37,10 @@ function createSubmissionId(prefix: 'BK' | 'HP') {
 }
 
 export async function appendBookingRow(payload: BookingFormData) {
-  return appendSheetRow('Bookings!A:Q', [
+  const isMonthly = payload.servicePlan === 'monthly';
+  const price = isMonthly ? 45 : Number((payload.numberOfBins * 4.99).toFixed(2));
+
+  return appendSheetRow('Bookings!A:U', [
     new Date().toISOString(),
     createSubmissionId('BK'),
     'New',
@@ -47,10 +50,14 @@ export async function appendBookingRow(payload: BookingFormData) {
     payload.address,
     payload.city,
     payload.province,
+    payload.serviceNeeded,
+    isMonthly ? 'Monthly plan' : 'Pay per bin',
     payload.preferredDate,
     payload.preferredTime,
     payload.numberOfBins,
     payload.binTypes.join(', '),
+    price,
+    isMonthly ? 'Monthly' : 'One-time',
     payload.notes,
     payload.termsAccepted,
     'Website',

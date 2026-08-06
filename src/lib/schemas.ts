@@ -13,6 +13,7 @@ const preferredTimes = ['Morning / Matin', 'Afternoon / Après-midi', 'Evening /
 const binTypes = ['Garbage / Déchets', 'Recycling / Recyclage', 'Organic/Compost / Organique-Compost', 'Yard waste / Déchets de jardin'] as const;
 const availabilityOptions = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends', 'Flexible'] as const;
 const transportationMethods = ['Car', 'Bicycle', 'Public transit', 'Walking', 'Other'] as const;
+const servicePlans = ['per_bin', 'monthly'] as const;
 
 export const formOptions = {
   provinces,
@@ -21,6 +22,7 @@ export const formOptions = {
   binTypes,
   availabilityOptions,
   transportationMethods,
+  servicePlans,
 };
 
 const textInput = (schema = z.string().trim()) => z.preprocess((value) => (typeof value === 'string' ? value : ''), schema);
@@ -43,6 +45,7 @@ export const bookingSchema = z.object({
   city: requiredString(),
   province: z.enum(provinces, 'Please select a province or territory.'),
   serviceNeeded: z.enum(bookingServices, 'Please select a service.'),
+  servicePlan: z.enum(servicePlans, 'Please select a service plan.'),
   preferredDate: requiredString().refine(isTodayOrFuture, 'Please select today or a future date.'),
   preferredTime: z.enum(preferredTimes, 'Please select a preferred time.'),
   numberOfBins: z.coerce.number({ error: 'Please enter a number of bins.' }).int('Please enter a whole number.').min(1, 'Please enter at least 1 bin.').max(10, 'Please enter no more than 10 bins.'),
