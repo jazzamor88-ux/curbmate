@@ -100,7 +100,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <Image className="footer-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={180} height={60} />
+        <Image className="footer-logo" src="/logo.jpeg" alt="CurbMate Canada logo" width={180} height={60} />
         <div className="footer-details"><strong>CurbMate Canada</strong>
         <a href="mailto:curbmatecanada@gmail.com">curbmatecanada@gmail.com</a></div>
         <span>Privacy Policy</span>
