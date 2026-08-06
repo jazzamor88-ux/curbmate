@@ -60,11 +60,11 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a href="#top" aria-label="CurbMate Canada home"><Image className="header-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={300} height={100} priority /></a>
+        <a href="#top" aria-label="CurbMate Canada home"><Image className="header-logo" src="/logo.jpeg" alt="CurbMate Canada logo" width={300} height={100} priority /></a>
         <a className="button-link compact" href="#booking-form">Book a service / Réserver un service</a>
       </header>
       <section className="hero">
-        <Image className="hero-logo" src="/images/curbmate-canada-logo.png" alt="CurbMate Canada logo" width={300} height={100} priority />
+        <Image className="hero-logo" src="/logo.jpeg" alt="CurbMate Canada logo" width={300} height={100} priority />
         <p className="eyebrow">{en.brand}</p>
         <h1>{en.heroTitle}</h1>
         <p>{en.heroSubtitle}</p>
